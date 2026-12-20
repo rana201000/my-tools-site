@@ -16,20 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <script
-          data-cfasync="false"
-          src={"https://bauval.org" + "14/29a91144b8ac8b59387e23c97900d3a8"}
-          async
-        ></script>
-      </head>
       <body className={`${inter.className} bg-slate-50 text-slate-900 min-h-screen flex flex-col`}>
         {children}
 
         <script
           data-cfasync="false"
-          src={"https://abscloud.org" + "1/10c6a86e780954c729bf949bb92f97e8"}
-          async
+          src="https://bauval.org"
         ></script>
       </body>
     </html>
