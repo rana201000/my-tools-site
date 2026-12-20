@@ -1,45 +1,46 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
-import AdSlot from "@/components/AdSlot";
-import SecretAdminTrigger from "@/components/SecretAdminTrigger";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Script from "next/script";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "SmartTools 30 - Free Online Web Tools",
-  description: "30+ Free Online Calculators, Converters, Text & SEO Tools",
+  description: "30 free, fast, and easy-to-use online tools right in your browser.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col">
-        <header className="bg-white border-b sticky top-0 z-50">
-          <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <Link href="/" className="text-xl font-bold text-blue-600">
-              SmartTools<span className="text-slate-800">30</span>
-            </Link>
-            <nav className="flex items-center gap-4 text-sm font-medium">
-              <Link href="/" className="text-slate-600 hover:text-blue-600">All Tools</Link>
-            </nav>
-          </div>
-        </header>
-
-        <div className="max-w-6xl mx-auto w-full px-4 mt-4">
-          <AdSlot slotName="headerAd" />
-        </div>
-
-        <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
+      <body className={`${inter.className} bg-slate-50 text-slate-900 min-h-screen flex flex-col`}>
+        <Navbar />
+        <main className="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
           {children}
         </main>
+        <Footer />
 
-        <div className="max-w-6xl mx-auto w-full px-4 mb-4">
-          <AdSlot slotName="footerAd" />
-        </div>
+        {/* Adsterra Ad Unit 1 */}
+        <Script
+          id="adsterra-ad-1"
+          strategy="afterInteractive"
+          src="https://bauval.org/14/29a91144b8ac8b59387e23c97900d3a8"
+          data-cfasync="false"
+        />
 
-        <footer className="bg-white border-t py-6 text-center text-sm text-slate-500">
-          <SecretAdminTrigger />
-        </footer>
-        <AdSlot slotName="globalScript" isScript />
+        {/* Adsterra Ad Unit 2 */}
+        <Script
+          id="adsterra-ad-2"
+          strategy="afterInteractive"
+          src="https://abscloud.org/1/10c6a86e780954c729bf949bb92f97e8"
+          data-cfasync="false"
+        />
       </body>
     </html>
   );
