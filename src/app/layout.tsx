@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,24 +16,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          data-cfasync="false"
+          src="https://bauval.org"
+          async
+        ></script>
+      </head>
       <body className={`${inter.className} bg-slate-50 text-slate-900 min-h-screen flex flex-col`}>
         {children}
 
-        {/* Adsterra Ad Unit 1 */}
-        <Script
-          id="adsterra-ad-1"
-          strategy="afterInteractive"
-          src="https://bauval.org"
+        <script
           data-cfasync="false"
-        />
-
-        {/* Adsterra Ad Unit 2 */}
-        <Script
-          id="adsterra-ad-2"
-          strategy="afterInteractive"
           src="https://abscloud.org"
-          data-cfasync="false"
-        />
+          async
+        ></script>
       </body>
     </html>
   );
