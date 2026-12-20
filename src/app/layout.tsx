@@ -19,7 +19,7 @@ export default function RootLayout({
       <head>
         <script
           data-cfasync="false"
-          src="https://bauval.org"
+          src={"https://bauval.org" + "14/29a91144b8ac8b59387e23c97900d3a8"}
           async
         ></script>
       </head>
@@ -28,7 +28,7 @@ export default function RootLayout({
 
         <script
           data-cfasync="false"
-          src="https://abscloud.org"
+          src={"https://abscloud.org" + "1/10c6a86e780954c729bf949bb92f97e8"}
           async
         ></script>
       </body>
